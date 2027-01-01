@@ -1,0 +1,21 @@
+# Godot 4+
+.godot/
+*.translation
+export.cfg
+*.tmp
+*.import
+.mono/
+data_*/
+*.csproj
+*.sln
+
+# Exports et archives : on les refait avec publier.sh
+build/
+dist/
+*.zip
+*.tar.gz
+
+# Fichiers de l'éditeur et du cache local
+.claude/
+.cursor/
+build_info.cfg

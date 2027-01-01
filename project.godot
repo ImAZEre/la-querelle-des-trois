@@ -1,0 +1,51 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="La Querelle des Trois"
+config/description="Combat à mort de 2 à 8 joueurs et co-op en LAN — français du XVIIIe"
+config/version="1.6"
+run/main_scene="res://scenes/ui/main_menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+NetworkManager="*res://autoload/network_manager.gd"
+MatchManager="*res://autoload/match_manager.gd"
+GameState="*res://autoload/game_state.gd"
+Tex="*res://autoload/tex.gd"
+Controls="*res://autoload/controls.gd"
+Sfx="*res://autoload/sfx.gd"
+Updater="*res://autoload/updater.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="players"
+3d_physics/layer_3="projectiles"
+3d_physics/layer_4="pickups"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+lights_and_shadows/directional_shadow/size=1024
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
+environment/defaults/default_clear_color=Color(0.12, 0.1, 0.14, 1)

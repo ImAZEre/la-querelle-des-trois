@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://cquerellegame01"]
+
+[ext_resource type="Script" path="res://scenes/arena/game_world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scenes/arena/arena_generator.gd" id="2_arena"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.42, 0.55, 0.72, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.7, 0.68, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+
+[node name="GameWorld" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.455, 0.455, 0, 0.707, 0.707, -0.643, -0.542, 0.542, 0, 40, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.15
+shadow_enabled = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="ArenaGenerator" type="Node3D" parent="."]
+script = ExtResource("2_arena")
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="Projectiles" type="Node3D" parent="."]
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="Portals" type="Node3D" parent="."]
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

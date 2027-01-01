@@ -1,0 +1,174 @@
+[gd_scene load_steps=3 format=3 uid="uid://cquerellelobby01"]
+
+[ext_resource type="Script" path="res://scenes/ui/lobby.gd" id="1_lobby"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.06, 0.05, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.58, 0.28, 1)
+content_margin_left = 24
+content_margin_top = 20
+content_margin_right = 24
+content_margin_bottom = 20
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.08, 0.07, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(680, 580)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.82, 0.52, 1)
+theme_override_font_sizes/font_size = 28
+text = "La Salle d'Attente"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.7, 0.55, 1)
+text = "Préparez votre entrée en lice."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ServersTitle" type="Label" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.82, 0.52, 1)
+text = "Salons découverts sur le réseau"
+
+[node name="ServersList" type="ItemList" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+
+[node name="JoinSelectedButton" type="Button" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Rejoindre le Salon choisi"
+
+[node name="ManualBox" type="VBoxContainer" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ManualTitle" type="Label" parent="Center/Panel/VBox/ManualBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.58, 0.28, 1)
+theme_override_font_sizes/font_size = 14
+text = "Ou indiquez l'adresse à la main"
+
+[node name="NetRow" type="HBoxContainer" parent="Center/Panel/VBox/ManualBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IpEdit" type="LineEdit" parent="Center/Panel/VBox/ManualBox/NetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Adresse de l'hôte"
+alignment = 1
+
+[node name="PortEdit" type="LineEdit" parent="Center/Panel/VBox/ManualBox/NetRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+placeholder_text = "Port"
+alignment = 1
+
+[node name="BtnRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HostButton" type="Button" parent="Center/Panel/VBox/BtnRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ouvrir le Salon"
+
+[node name="JoinButton" type="Button" parent="Center/Panel/VBox/BtnRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Se présenter (adresse)"
+
+[node name="PlayersTitle" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.82, 0.52, 1)
+text = "Duellistes présents"
+
+[node name="PlayersList" type="ItemList" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ReadyButton" type="Button" parent="Center/Panel/VBox/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Se déclarer prêt"
+
+[node name="ConfigButton" type="Button" parent="Center/Panel/VBox/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+visible = false
+text = "Configurer le Salon"
+
+[node name="StartButton" type="Button" parent="Center/Panel/VBox/ActionRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Entamer la Querelle"
+
+[node name="BackButton" type="Button" parent="Center/Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Regagner le Salon des Hostilités"
+
+[connection signal="pressed" from="Center/Panel/VBox/JoinSelectedButton" to="." method="_on_join_selected_pressed"]
+[connection signal="pressed" from="Center/Panel/VBox/BtnRow/HostButton" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="Center/Panel/VBox/BtnRow/JoinButton" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="Center/Panel/VBox/ActionRow/ReadyButton" to="." method="_on_ready_pressed"]
+[connection signal="pressed" from="Center/Panel/VBox/ActionRow/ConfigButton" to="." method="_on_config_pressed"]
+[connection signal="pressed" from="Center/Panel/VBox/ActionRow/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Center/Panel/VBox/BackButton" to="." method="_on_back_pressed"]

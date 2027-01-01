@@ -47,6 +47,8 @@ func try_fire(alt: bool = false) -> bool:
 	var used := _alt_fire() if alt else _primary_fire()
 	if used:
 		_cooldown_total = cooldown
+		if weapon_id == "firework" and GameState.is_crown() and GameState.crown_holder == owner_player.peer_id:
+			_cooldown_total *= GameState.CROWN_FIREWORK_COOLDOWN_MULT
 		if GameState.has_favor(owner_player.peer_id, "cadence"):
 			_cooldown_total *= GameState.FAVOR_COOLDOWN_MULT
 		_cooldown_left = _cooldown_total

@@ -1,6 +1,7 @@
 extends Node3D
 ## La Couronne : qui la porte marque un point par seconde, mais il brille à travers les
-## murs et court un peu moins vite. À son trépas, elle tombe là où il est mort.
+## murs, court un peu moins vite, n'a que 50 de vitalité, et sa Fusée se recharge deux
+## fois plus lentement. À son trépas, elle tombe là où il est mort.
 ## Le serveur seul décide du porteur, de la place de la couronne et des points.
 
 const CrownVisual := preload("res://scripts/crown_visual.gd")
@@ -175,6 +176,10 @@ func _rpc_state(peer_id: int, pos: Vector3) -> void:
 	var changed := peer_id != holder_id
 	holder_id = peer_id
 	GameState.crown_holder = peer_id
+	if multiplayer.is_server() and peer_id != 0:
+		var wearer := _player(peer_id)
+		if wearer:
+			wearer.server_limit_health()
 	position = pos
 	if is_instance_valid(_worn):
 		_worn.queue_free()

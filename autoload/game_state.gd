@@ -60,7 +60,7 @@ const MODES := {
 }
 const MODE_HINTS := {
 	"ffa": "Chacun pour soi : la meilleure moyenne de querelles par trépas l'emporte.",
-	"couronne": "Une seule couronne : un point par seconde à qui la porte. On le voit à travers les murs, et il court moins vite.",
+	"couronne": "Une seule couronne : un point par seconde à qui la porte. On le voit à travers les murs, il court moins vite, n'a que 50 de vitalité, et sa Fusée se recharge deux fois plus lentement.",
 	"coop": "Tous ensemble : deux parcours, une faveur après chacun, puis le Roi Dragon.",
 }
 const MAPS := {"voxel": "Le Pré Carré (blocs)", "cargaison": "Le Quai des Cargaisons (conteneurs)"}
@@ -68,8 +68,11 @@ const MAPS := {"voxel": "Le Pré Carré (blocs)", "cargaison": "Le Quai des Carg
 const KILL_HEAL := 25.0
 const KILL_SPEED_TIME := 5.0
 const KILL_SPEED_MULT := 1.2
-## La Couronne : son poids ralentit un peu le porteur.
+## La Couronne : son poids ralentit un peu le porteur, et il n'a plus que 50 de vitalité.
+## Sa Fusée, elle, se recharge deux fois plus lentement tant qu'il la porte.
 const CROWN_SPEED_MULT := 0.9
+const CROWN_MAX_HEALTH := 50.0
+const CROWN_FIREWORK_COOLDOWN_MULT := 2.0
 ## Co-op : faveurs offertes après chaque étape, gardées jusqu'au bout de l'Expédition.
 const FAVORS := {
 	"ailes": {"name": "Ailes de Cour", "text": "Un second saut en plein air."},
@@ -167,6 +170,8 @@ func has_favor(peer_id: int, id: String) -> bool:
 
 
 func max_health_of(peer_id: int) -> float:
+	if is_crown() and crown_holder == peer_id:
+		return CROWN_MAX_HEALTH
 	return FAVOR_MAX_HEALTH if has_favor(peer_id, "vigueur") else MAX_HEALTH
 
 

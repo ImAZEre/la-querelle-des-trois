@@ -4,10 +4,10 @@ Jeu de combat en réseau local (LAN), de 2 à 8 joueurs, écrit en français dan
 
 ## Télécharger
 
-Les versions jouables de la V1.6 sont dans les [releases](https://github.com/ImAZEre/la-querelle-des-trois/releases) :
+Les versions jouables de la V1.6.1 sont dans les [releases](https://github.com/ImAZEre/la-querelle-des-trois/releases) :
 
-- `LaQuerelleDesTrois-Linux-V1.6.tar.gz`
-- `LaQuerelleDesTrois-Windows-V1.6.zip`
+- `LaQuerelleDesTrois-Linux-V1.6.1.tar.gz`
+- `LaQuerelleDesTrois-Windows-V1.6.1.zip`
 
 Il faut Godot seulement pour ouvrir le projet, pas pour jouer.
 
@@ -30,14 +30,14 @@ Tous les joueurs doivent être sur le même réseau local. L'hôte ouvre le Salo
 Dès l'ouverture du Salon, l'hôte choisit le mode :
 
 - **Querelle classique** : chacun pour soi, le vainqueur est celui qui a le meilleur ratio.
-- **La Couronne du Roi** : une couronne paraît au centre. Celui qui la porte marque un point par seconde, court un peu moins vite, et se voit à travers les murs.
+- **La Couronne du Roi** : une couronne paraît au centre. Celui qui la porte marque un point par seconde, court un peu moins vite, n'a que 50 de vitalité, voit sa Fusée se recharger deux fois plus lentement, et se distingue à travers les murs.
 - **Co-op : l'Expédition** : plateformes à franchir ensemble, puis le Roi Dragon. Entre les étapes, chacun choisit une Faveur du Roi.
 
 Deux cartes : Le Pré Carré (blocs) et La Cargaison.
 
 ## Mise à jour entre amis
 
-Celui qui a la version la plus récente ouvre le Salon. Les autres, en le rejoignant depuis la V1.5, acceptent la mise à jour : le jeu la reçoit, redémarre et regagne le Salon tout seul.
+Celui qui a la version la plus récente ouvre le Salon. Les autres, en le rejoignant depuis la V1.5 ou la V1.6, acceptent la mise à jour : le jeu la reçoit, redémarre et regagne le Salon tout seul.
 
 Les versions V1.0 à V1.4 ne savent pas se mettre à jour ainsi : remplacez-les une fois par l'archive complète.
 

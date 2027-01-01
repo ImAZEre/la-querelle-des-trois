@@ -12,7 +12,7 @@ config_version=5
 
 config/name="La Querelle des Trois"
 config/description="Combat à mort de 2 à 8 joueurs et co-op en LAN — français du XVIIIe"
-config/version="1.6"
+config/version="1.6.1"
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"

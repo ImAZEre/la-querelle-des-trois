@@ -83,6 +83,14 @@ func _run() -> void:
 	_put(_me, home + Vector3(0.5, 0.1, 0))
 	await _frames(60)
 	_check(crown.holder_id == 1 and _gs.crown_holder == 1, "marcher dessus la prend")
+	_check(_me.health == 50.0 and _gs.max_health_of(1) == 50.0, "le porteur n'a que 50 de vitalité", str(_me.health))
+	_me.server_heal(100.0)
+	_check(_me.health == 50.0, "un soin ne dépasse pas 50 tant qu'il porte la couronne", str(_me.health))
+	_me.equip("firework")
+	_me.get_weapon("firework")._cooldown_left = 0.0
+	_me._use_weapon(false)
+	_check(absf(_me.get_weapon("firework").cooldown_left() - 5.0) < 0.06, "Fusée du porteur : recharge doublée",
+		"%.2f" % _me.get_weapon("firework").cooldown_left())
 	var before: float = _gs.player_stats[1]["crown"]
 	await _frames(120)
 	var won: float = _gs.player_stats[1]["crown"] - before
@@ -114,6 +122,14 @@ func _run() -> void:
 	crown._loose_time = 11.9
 	await _frames(20)
 	_check(crown.global_position.distance_to(home) < 0.1, "délaissée : retour au centre")
+	_me.server_respawn()
+	await _frames(5)
+	_check(_me.health == 100.0 and _gs.max_health_of(1) == 100.0, "sans la couronne, la vitalité revient à 100", str(_me.health))
+	_me.equip("firework")
+	_me.get_weapon("firework")._cooldown_left = 0.0
+	_me._use_weapon(false)
+	_check(absf(_me.get_weapon("firework").cooldown_left() - 2.5) < 0.06, "sans la couronne, la Fusée garde sa recharge",
+		"%.2f" % _me.get_weapon("firework").cooldown_left())
 
 	# --- Rounds et vainqueur
 	_gs.ensure_player(42)

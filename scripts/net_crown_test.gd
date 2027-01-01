@@ -49,6 +49,8 @@ func _run() -> void:
 		me.global_position = crown.global_position + Vector3(0.3, 0.1, 0)
 	_check(await _until(func(): return crown.holder_id == rival, 5.0), who + "le client s'en empare")
 	_check(crown._aura.visible == host, who + "l'aura se voit chez l'autre, pas chez le porteur")
+	var wearer: CharacterBody3D = me if me.peer_id == rival else other
+	_check(await _until(func(): return wearer.health <= 50.0, 2.0), who + "le porteur n'a que 50 de vitalité", str(wearer.health))
 	await create_timer(3.2).timeout
 	_check(gs.crown_points(rival) >= 2 and gs.crown_points(rival) <= 4, who + "points reçus", str(gs.player_stats[rival]["crown"]))
 	if host:
@@ -60,6 +62,7 @@ func _run() -> void:
 		me.global_position = crown.global_position + Vector3(0.3, 0.1, 0)
 	_check(await _until(func(): return crown.holder_id == 1, 6.0), who + "l'hôte la reprend")
 	_check(crown._aura.visible == not host, who + "l'aura a changé de camp")
+	_check(await _until(func(): return me.health <= 50.0 if host else other.health <= 50.0, 2.0), who + "l'hôte porteur n'a que 50", str(me.health if host else other.health))
 	await create_timer(2.5).timeout
 	_check(gs.crown_points(1) >= 1, who + "l'hôte marque", str(gs.player_stats[1]["crown"]))
 	if host:

@@ -677,6 +677,16 @@ func server_heal(amount: float) -> void:
 	_net_health.rpc(health, 0.0)
 
 
+## La couronne vient d'être prise : la vitalité ne dépasse plus son plafond.
+func server_limit_health() -> void:
+	if not multiplayer.is_server() or dead:
+		return
+	var cap := GameState.max_health_of(peer_id)
+	if health > cap:
+		health = cap
+		_net_health.rpc(health, 0.0)
+
+
 func server_knock(impulse: Vector3, attacker_id: int = 0, clang: bool = false) -> void:
 	if multiplayer.is_server() and not dead:
 		_note_attacker(attacker_id)
